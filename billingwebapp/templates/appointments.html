@@ -432,11 +432,10 @@
                         {% if a.source == 'PUBLIC_ONLINE' %}
                         <span class="block text-xs font-semibold text-blue-700">Online Consultation</span>
                         {% endif %}
-                        {% if is_public_fcfs and not public_token_assigned %}
-                        <p class="mt-1 text-xs font-medium text-teal-700">Arrival window · Token at counter | {{ a.appointment_date.strftime('%d-%m-%Y') if a.appointment_date else '-' }}</p>
-                        {% else %}
-                        <p class="mt-1 text-xs font-medium text-slate-500">Token {{ a.token_no or '-' }} | {{ a.appointment_date.strftime('%d-%m-%Y') if a.appointment_date else '-' }}</p>
-                        {% endif %}
+                        <p class="mt-1 text-xs font-medium text-slate-500">
+                            {% if not is_public_fcfs or public_token_assigned %}Token {{ a.token_no or '-' }} | {% endif %}
+                            {{ a.appointment_date.strftime('%d-%m-%Y') if a.appointment_date else '-' }}
+                        </p>
                     </td>
                     <td class="px-4 py-4 text-sm text-slate-700">
                         {% if is_public_fcfs %}
